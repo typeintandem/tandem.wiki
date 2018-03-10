@@ -12,9 +12,11 @@ Without this, the plugin will not be able to correctly react to both buffer chan
 
 ## Connecting
 
-To connect to a remote participant, the plugin should send the agent the `ConnectTo` message with the remote participant's hostname and port. Upon receiving this message, the agent will attempt to initiate a connection to the remote participant. No acknowledgement is sent back to the plugin; it can just assume that the connection succeeded.
+The plugin can instruct the agent to either create a Tandem session or join an existing session.  
+- To create a new session, the plugin should send the agent the `HostSession` message. The plugin will respond back with the `SessionInfo` message, containing the session ID.
+- To join an existing session, the plugin should send the agent the `JoinSession` message containing the session ID.
 
-**Note:** This will likely change after we implement hole punching.
+No acknowledgement is sent back to the plugin when the connection is established; it can just assume that the connection succeeded.
 
 ## Reporting Local Writes
 
